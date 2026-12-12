@@ -76,7 +76,7 @@ jobs:
           cp dist/NT-1.0.0-splits.apks dist/NT-splits.apks
           mkdir -p dist/unpacked
           unzip -q dist/NT-1.0.0-splits.apks -d dist/unpacked
-          (cd dist/unpacked/splits && zip -qr ../../../NT-1.0.0-split-apks.zip .)
+          (cd dist/unpacked/splits && zip -qr ../../NT-1.0.0-split-apks.zip .)
           cp dist/NT-1.0.0-split-apks.zip dist/NT-split-apks.zip
           ls -lh dist
 
