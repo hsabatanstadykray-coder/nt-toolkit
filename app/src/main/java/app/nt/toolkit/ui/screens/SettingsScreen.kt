@@ -135,7 +135,7 @@ fun SettingsScreen(
                         checked = settings.dynamicColor,
                         enabled = Build.VERSION.SDK_INT >= 31,
                         color = NtMint,
-                        onChecked = settings::setDynamicColor
+                        onChecked = settings::updateDynamicColor
                     )
                 }
             }
@@ -151,7 +151,7 @@ fun SettingsScreen(
                         subtitle = "خلفية متحركة وتأثيرات انتقال",
                         checked = settings.animations,
                         color = settings.accent.let(::accentColor),
-                        onChecked = settings::setAnimations
+                        onChecked = settings::updateAnimations
                     )
                     ToggleRow(
                         icon = Icons.Rounded.Vibration,
@@ -159,7 +159,7 @@ fun SettingsScreen(
                         subtitle = "ردود لمس خفيفة عند التشغيل",
                         checked = settings.haptics,
                         color = settings.accent.let(::accentColor),
-                        onChecked = settings::setHaptics
+                        onChecked = settings::updateHaptics
                     )
                     ToggleRow(
                         icon = Icons.Rounded.Wifi,
@@ -167,7 +167,7 @@ fun SettingsScreen(
                         subtitle = "تحديث معلومات الشبكة كل 30 ثانية",
                         checked = settings.autoRefresh,
                         color = settings.accent.let(::accentColor),
-                        onChecked = settings::setAutoRefresh
+                        onChecked = settings::updateAutoRefresh
                     )
                     ToggleRow(
                         icon = Icons.Rounded.History,
@@ -175,7 +175,7 @@ fun SettingsScreen(
                         subtitle = "حفظ نتائج الأدوات محليًا",
                         checked = settings.keepHistory,
                         color = settings.accent.let(::accentColor),
-                        onChecked = settings::setKeepHistory
+                        onChecked = settings::updateKeepHistory
                     )
                 }
             }
@@ -303,7 +303,7 @@ fun SettingsScreen(
 private fun ThemeChip(mode: ThemeMode, settings: SettingsStore, modifier: Modifier = Modifier) {
     FilterChip(
         selected = settings.themeMode == mode,
-        onClick = { settings.setTheme(mode) },
+        onClick = { settings.updateTheme(mode) },
         label = { Text(mode.label, maxLines = 1) },
         modifier = modifier,
         colors = FilterChipDefaults.filterChipColors(
@@ -323,7 +323,7 @@ private fun AccentDot(accent: AccentColor, settings: SettingsStore) {
             .clip(CircleShape)
             .background(color)
             .border(if (selected) 3.dp else 1.dp, if (selected) Color.White else Color.Transparent, CircleShape)
-            .clickable { settings.setAccent(accent) }
+            .clickable { settings.updateAccent(accent) }
     )
 }
 

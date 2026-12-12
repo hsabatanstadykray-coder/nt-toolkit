@@ -50,46 +50,46 @@ class SettingsStore(context: Context) {
     var keepHistory by mutableStateOf(prefs.getBoolean("keep_history", true))
         private set
 
-    fun setTheme(value: ThemeMode) {
+    fun updateTheme(value: ThemeMode) {
         themeMode = value
         prefs.edit().putString("theme", value.name).apply()
     }
 
-    fun setAccent(value: AccentColor) {
+    fun updateAccent(value: AccentColor) {
         accent = value
         prefs.edit().putString("accent", value.name).apply()
     }
 
-    fun setDynamicColor(value: Boolean) {
+    fun updateDynamicColor(value: Boolean) {
         dynamicColor = value
         prefs.edit().putBoolean("dynamic_color", value).apply()
     }
 
-    fun setAnimations(value: Boolean) {
+    fun updateAnimations(value: Boolean) {
         animations = value
         prefs.edit().putBoolean("animations", value).apply()
     }
 
-    fun setHaptics(value: Boolean) {
+    fun updateHaptics(value: Boolean) {
         haptics = value
         prefs.edit().putBoolean("haptics", value).apply()
     }
 
-    fun setAutoRefresh(value: Boolean) {
+    fun updateAutoRefresh(value: Boolean) {
         autoRefresh = value
         prefs.edit().putBoolean("auto_refresh", value).apply()
     }
 
-    fun setKeepHistory(value: Boolean) {
+    fun updateKeepHistory(value: Boolean) {
         keepHistory = value
         prefs.edit().putBoolean("keep_history", value).apply()
     }
 
     fun resetAppearance() {
-        setTheme(ThemeMode.DARK)
-        setAccent(AccentColor.MINT)
-        setDynamicColor(false)
-        setAnimations(true)
-        setHaptics(true)
+        updateTheme(ThemeMode.DARK)
+        updateAccent(AccentColor.MINT)
+        updateDynamicColor(false)
+        updateAnimations(true)
+        updateHaptics(true)
     }
 }
