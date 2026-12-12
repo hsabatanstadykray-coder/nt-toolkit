@@ -248,7 +248,16 @@ private fun HeroCard(
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                MetricCell("IP العام", if (publicIp.ip == "—") "جارٍ الجلب…" else publicIp.ip, Modifier.weight(1f), Color.White)
+                MetricCell(
+                    "IP العام",
+                    when {
+                        publicIp.error != null -> "غير متاح"
+                        publicIp.ip == "—" -> "جارٍ الجلب…"
+                        else -> publicIp.ip
+                    },
+                    Modifier.weight(1f),
+                    Color.White
+                )
                 Box(Modifier.width(1.dp).height(30.dp).background(Color.White.copy(alpha = 0.12f)))
                 MetricCell("IP المحلي", snapshot.localIp, Modifier.weight(1f).padding(start = 14.dp), Color.White)
                 Box(Modifier.width(1.dp).height(30.dp).background(Color.White.copy(alpha = 0.12f)))

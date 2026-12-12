@@ -85,6 +85,16 @@ jobs:
           (cd dist && sha256sum NT-1.0.0.apk NT-1.0.0-splits.apks NT-1.0.0-split-apks.zip 2>/dev/null > SHA256SUMS.txt || true)
           cat dist/SHA256SUMS.txt 2>/dev/null || true
 
+      - name: Verify APK signature and manifest
+        run: |
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs dist/NT-1.0.0.apk
+          "$BUILD_TOOLS/aapt" dump badging dist/NT-1.0.0.apk | head -12
+          for apk in dist/unpacked/splits/*.apk; do
+            [ -f "$apk" ] && "$BUILD_TOOLS/apksigner" verify "$apk"
+          done
+          unzip -l dist/NT-1.0.0-split-apks.zip | head -20
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:

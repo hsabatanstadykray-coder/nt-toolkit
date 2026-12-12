@@ -21,7 +21,7 @@ class HistoryStore(context: Context) {
         items.add(
             0,
             HistoryItem(
-                id = System.currentTimeMillis(),
+                id = System.nanoTime(),
                 toolId = toolId,
                 toolName = toolName,
                 summary = clean,
